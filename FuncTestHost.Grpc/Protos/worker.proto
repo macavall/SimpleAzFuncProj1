@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option csharp_namespace = "FuncTestHost.Grpc";
+
+package functest;
+
+service Worker {
+  rpc Init (InitRequest) returns (InitResponse);
+  rpc Invoke (InvocationRequest) returns (InvocationResponse);
+}
+
+message InitRequest {
+  string host_version = 1;
+}
+
+message InitResponse {
+  string worker_id = 1;
+  string worker_version = 2;
+}
+
+message InvocationRequest {
+  string invocation_id = 1;
+  string method = 2;
+  string path = 3;
+  string query = 4;
+  map<string, string> headers = 5;
+  bytes body = 6;
+}
+
+message InvocationResponse {
+  string invocation_id = 1;
+  int32 status_code = 2;
+  map<string, string> headers = 3;
+  bytes body = 4;
+}

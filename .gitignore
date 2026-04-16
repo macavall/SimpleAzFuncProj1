@@ -1,0 +1,6 @@
+.vs/
+.vscode/
+Properties/
+bin/
+obj/
+appsettings.Development.json

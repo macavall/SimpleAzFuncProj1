@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FuncTestHost.Grpc/FuncTestHost.Grpc.csproj" />
+  <Project Path="FuncTestHost/FuncTestHost.csproj" />
+  <Project Path="FuncTestWorker/FuncTestWorker.csproj" />
+</Solution>
