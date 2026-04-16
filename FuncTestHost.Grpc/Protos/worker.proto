@@ -16,15 +16,25 @@ message InitRequest {
 message InitResponse {
   string worker_id = 1;
   string worker_version = 2;
+  repeated FunctionMetadata functions = 3;
+}
+
+message FunctionMetadata {
+  string name = 1;
+  string route = 2;           // e.g. "hello/{name?}" — no leading slash
+  repeated string methods = 3; // e.g. ["GET", "POST"]; empty = any
+  string auth_level = 4;       // informational: "anonymous" | "function" | "admin"
 }
 
 message InvocationRequest {
   string invocation_id = 1;
-  string method = 2;
-  string path = 3;
-  string query = 4;
-  map<string, string> headers = 5;
-  bytes body = 6;
+  string function_name = 2;   // which function to invoke
+  string method = 3;
+  string path = 4;
+  string query = 5;
+  map<string, string> headers = 6;
+  map<string, string> route_params = 7; // values for route template tokens
+  bytes body = 8;
 }
 
 message InvocationResponse {
