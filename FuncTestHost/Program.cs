@@ -75,9 +75,13 @@ builder.Services.AddSingleton(client);
 builder.Logging.AddSimpleConsole(o => o.SingleLine = true);
 
 var httpPort = Environment.GetEnvironmentVariable("FUNCTEST_HOST_PORT") ?? "7071";
-builder.WebHost.UseUrls($"http://127.0.0.1:{httpPort}");
+var httpsPort = Environment.GetEnvironmentVariable("FUNCTEST_HOST_HTTPS_PORT") ?? "7072";
+builder.WebHost.UseUrls(
+    $"http://127.0.0.1:{httpPort}",
+    $"https://127.0.0.1:{httpsPort}");
 
 var app = builder.Build();
+app.UseHttpsRedirection();
 
 app.Map("/{**path}", async (HttpContext ctx, Worker.WorkerClient rpc) =>
 {
@@ -117,5 +121,5 @@ app.Map("/{**path}", async (HttpContext ctx, Worker.WorkerClient rpc) =>
         await ctx.Response.Body.WriteAsync(resp.Body.ToByteArray());
 });
 
-Console.WriteLine($"[host] listening on http://127.0.0.1:{httpPort}");
+Console.WriteLine($"[host] listening on http://127.0.0.1:{httpPort} and https://127.0.0.1:{httpsPort}");
 app.Run();
